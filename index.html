@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>50 câu trắc nghiệm Tiếng Anh 8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef6f5;--card:#fff;--ink:#12312e;--muted:#5b7672;--teal:#0b6e63;--teal-d:#084f47;--coral:#e4572e;--line:#cfe3e0;--good:#137547;--good-bg:#e2f4e9;--bad:#c0392b;--bad-bg:#fdecea;--chip:#e0efec}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1b19;--card:#162825;--ink:#e8f3f1;--muted:#9db8b3;--teal:#2fbfa9;--teal-d:#7fe0cf;--coral:#ff8a5c;--line:#2a4440;--good:#5fd68f;--good-bg:#173a28;--bad:#ff8a7a;--bad-bg:#3d201c;--chip:#1e3833}}
+*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.wrap{max-width:860px;margin:0 auto;padding:18px 14px 48px}
+h1{font-size:clamp(22px,5vw,32px);margin:4px 0 4px;line-height:1.25}
+.sub{color:var(--muted);margin:0 0 14px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{min-height:44px;padding:10px 14px;border-radius:999px;border:2px solid var(--teal);background:var(--card);color:var(--teal-d);font:inherit;font-weight:700;cursor:pointer}
+.chip.on{background:var(--teal);color:#fff}
+@media(prefers-color-scheme:dark){.chip.on{color:#06231f}}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.stats{display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:700;font-size:15px}
+.track{height:10px;background:var(--chip);border-radius:99px;margin-top:8px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--teal);border-radius:99px;transition:width .3s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
+.tag{display:inline-block;background:var(--chip);color:var(--teal-d);font-weight:700;font-size:13px;padding:4px 10px;border-radius:99px;margin-bottom:10px}
+.passage{background:var(--chip);border-radius:12px;padding:14px 16px;line-height:1.75;font-size:16px;margin:0 0 12px}
+.q{font-size:18px;font-weight:700;line-height:1.6;margin:0 0 14px;white-space:pre-line}
+.opts{display:grid;gap:10px}
+@media(min-width:640px){.opts{grid-template-columns:1fr 1fr}}
+.opt{min-height:52px;text-align:left;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;line-height:1.45}
+.opt:hover{border-color:var(--teal)}
+.opt .letter{font-weight:800;color:var(--teal-d);margin-right:8px}
+.opt.correct{background:var(--good-bg);border-color:var(--good)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.opt:disabled{cursor:default;opacity:1}
+.exp{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;line-height:1.65;font-size:15px}
+.exp.show{display:block}.exp.ok{background:var(--good-bg)}.exp.no{background:var(--bad-bg)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:20px 0}
+.btn{min-height:48px;padding:12px 18px;border-radius:12px;border:0;background:var(--coral);color:#fff;font:inherit;font-weight:800;cursor:pointer;margin:6px 8px 6px 0}
+.btn.ghost{background:var(--card);color:var(--teal-d);border:2px solid var(--teal)}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>50 câu trắc nghiệm Tiếng Anh 8</h1>
+<p class="sub">Ôn cuối học kì I · Unit 1–6 (Global Success). Bấm chọn đáp án để xem đúng/sai và giải thích ngay.</p>
+<div class="chips" id="chips"></div>
+<div class="bar">
+  <div class="stats"><span id="prog">Đã làm: 0/50</span><span id="score">Đúng: 0</span><span id="wrongCt">Sai: 0</span></div>
+  <div class="track"><div class="fill" id="fill"></div></div>
+</div>
+<div id="list"></div>
+<div class="panel" id="wrongPanel">
+  <h2 style="margin-top:0">Câu làm sai</h2>
+  <p id="wrongList">Chưa có câu sai nào. Làm bài rồi quay lại đây để ôn lại các câu sai.</p>
+  <button class="btn hidden" id="redoWrong">Làm lại các câu sai</button>
+  <button class="btn ghost" id="resetAll">Làm lại toàn bộ</button>
+</div>
+</div>
+<script>
+var PASSAGE = "Every spring, people in Mai's village hold a boat race on the river. Teams of ten row colourful boats while crowds cheer from the bank. Before the race, elders offer flowers at the village temple to pray for good weather. After the race, families share sticky rice and grilled fish. Mai loves the festival because it brings neighbours together and keeps an old tradition alive.";
+var DATA = [
+{"c":"phon","tag":"Ngữ âm · /ʊ/ – /uː/","q":"Choose the word whose underlined part is pronounced differently from the others.","opts":["p<u>u</u>t","f<u>u</u>ll","p<u>u</u>sh","r<u>u</u>le"],"a":3,"exp":"put /pʊt/, full /fʊl/, push /pʊʃ/ đều có âm /ʊ/ ngắn. rule /ruːl/ có âm /uː/ dài nên khác."},
+{"c":"phon","tag":"Ngữ âm · /ʊ/ – /uː/","q":"Choose the word whose underlined part is pronounced differently from the others.","opts":["f<u>oo</u>d","sch<u>oo</u>l","g<u>oo</u>d","t<u>oo</u>th"],"a":2,"exp":"food /fuːd/, school /skuːl/, tooth /tuːθ/ đều có âm /uː/. good /ɡʊd/ có âm /ʊ/ ngắn nên khác."},
+{"c":"phon","tag":"Ngữ âm · /k/ – /g/","q":"Which word begins with the sound /g/?","opts":["goat","key","coat","cake"],"a":0,"exp":"goat /ɡəʊt/ bắt đầu bằng /g/. key /kiː/, coat /kəʊt/, cake /keɪk/ đều bắt đầu bằng /k/."},
+{"c":"phon","tag":"Ngữ âm · /k/ – /g/","q":"Which word begins with the sound /k/?","opts":["game","garden","kite","gift"],"a":2,"exp":"kite /kaɪt/ bắt đầu bằng /k/. game /ɡeɪm/, garden /ˈɡɑːdn/, gift /ɡɪft/ đều bắt đầu bằng /g/."},
+{"c":"phon","tag":"Ngữ âm · /n/ – /ŋ/","q":"Choose the word whose underlined part is pronounced differently from the others.","opts":["ba<u>n</u>k","ha<u>n</u>d","thi<u>n</u>k","si<u>n</u>g"],"a":1,"exp":"bank /bæŋk/, think /θɪŋk/, sing /sɪŋ/ có âm /ŋ/. hand /hænd/ có âm /n/ nên khác."},
+{"c":"phon","tag":"Ngữ âm · /n/ – /ŋ/","q":"Choose the word whose underlined part is pronounced differently from the others.","opts":["su<u>n</u>","si<u>n</u>g","so<u>n</u>g","ki<u>n</u>g"],"a":0,"exp":"sun /sʌn/ có âm cuối /n/. sing /sɪŋ/, song /sɒŋ/, king /kɪŋ/ đều có âm cuối /ŋ/."},
+{"c":"phon","tag":"Ngữ âm · Trọng âm","q":"Choose the word whose stress pattern is different from the others.","opts":["teenager","holiday","activity","festival"],"a":2,"exp":"activity /ækˈtɪvəti/ nhấn âm tiết thứ hai. teenager, holiday, festival đều nhấn âm tiết đầu."},
+{"c":"phon","tag":"Ngữ âm · Trọng âm","q":"Choose the word whose stress pattern is different from the others.","opts":["computer","important","volunteer","decision"],"a":2,"exp":"volunteer /ˌvɒlənˈtɪə/ nhấn âm tiết thứ ba. computer, important, decision đều nhấn âm tiết thứ hai."},
+{"c":"voc","tag":"Từ vựng · Unit 1 Leisure","q":"“Hang out with friends” is closest in meaning to _______.","opts":["study hard with friends","spend time with friends","argue with friends","travel far with friends"],"a":1,"exp":"hang out with friends = dành thời gian chơi/gặp gỡ bạn bè (spend time with friends)."},
+{"c":"voc","tag":"Từ vựng · Unit 1 Leisure","q":"She is a keen _______ of stamps from many countries.","opts":["collection","collect","collecting","collector"],"a":3,"exp":"Sau mạo từ a + tính từ keen cần danh từ chỉ người: collector (người sưu tầm)."},
+{"c":"voc","tag":"Từ vựng · Unit 1 Leisure","q":"The word OPPOSITE in meaning to “relaxing” is _______.","opts":["stressful","peaceful","pleasant","restful"],"a":0,"exp":"relaxing = thư giãn; trái nghĩa là stressful = căng thẳng. Ba từ còn lại đều gần nghĩa với relaxing."},
+{"c":"voc","tag":"Từ vựng · Unit 2 Countryside","q":"Farmers _______ the ripe rice in the autumn.","opts":["sow","plough","harvest","herd"],"a":2,"exp":"harvest = thu hoạch (lúa chín). sow = gieo hạt, plough = cày, herd = chăn dắt gia súc."},
+{"c":"voc","tag":"Từ vựng · Unit 2 Countryside","q":"“Vast rice fields” — the word “vast” is closest in meaning to _______.","opts":["tiny","huge","narrow","empty"],"a":1,"exp":"vast = rộng lớn, bao la, gần nghĩa với huge. tiny/narrow là nhỏ/hẹp, empty là trống."},
+{"c":"voc","tag":"Từ vựng · Unit 3 Teenagers","q":"“Peer pressure” means _______.","opts":["pressure from school teachers","pressure from strict parents","pressure from younger children","pressure from friends of the same age"],"a":3,"exp":"peer = bạn cùng trang lứa, nên peer pressure là áp lực từ bạn bè cùng tuổi."},
+{"c":"voc","tag":"Từ vựng · Unit 3 Teenagers","q":"Many students feel _______ before an important exam.","opts":["stressed","stress","stresses","stressfully"],"a":0,"exp":"Sau feel cần tính từ: feel stressed = cảm thấy căng thẳng. stress/stresses là danh từ/động từ, stressfully là trạng từ."},
+{"c":"voc","tag":"Từ vựng · Unit 4 Ethnic groups","q":"A house built on tall posts, common in some ethnic villages, is a _______.","opts":["cottage","stilt house","villa","bungalow"],"a":1,"exp":"stilt house = nhà sàn, nhà dựng trên các cột cao. cottage/villa/bungalow là các kiểu nhà khác."},
+{"c":"voc","tag":"Từ vựng · Unit 4 Ethnic groups","q":"The _______ of ethnic groups enriches Vietnamese culture.","opts":["diverse","diversely","diversity","diversify"],"a":2,"exp":"Sau The và trước of cần danh từ: diversity = sự đa dạng. diverse là tính từ, diversely trạng từ, diversify động từ."},
+{"c":"voc","tag":"Từ vựng · Unit 5 Customs","q":"People worship their ancestors at Tet. “Worship” is closest in meaning to _______.","opts":["ignore","forget","avoid","honour"],"a":3,"exp":"worship ancestors = thờ cúng/tôn kính tổ tiên, gần nghĩa với honour (tôn kính)."},
+{"c":"voc","tag":"Từ vựng · Unit 5 Customs","q":"The word OPPOSITE in meaning to “rude” is _______.","opts":["polite","impolite","noisy","careless"],"a":0,"exp":"rude = thô lỗ, bất lịch sự; trái nghĩa là polite = lịch sự. impolite đồng nghĩa với rude."},
+{"c":"voc","tag":"Từ vựng · Unit 6 Lifestyles","q":"To stay healthy, we should eat a _______ diet.","opts":["balance","balanced","balancing","balances"],"a":1,"exp":"Cụm cố định a balanced diet = chế độ ăn cân bằng. Cần tính từ balanced trước danh từ diet."},
+{"c":"gram","tag":"Ngữ pháp · Verbs of liking","q":"My brother enjoys _______ badminton after school.","opts":["play","playing","played","to play"],"a":1,"exp":"enjoy + V-ing: enjoys playing. Không dùng enjoy to play."},
+{"c":"gram","tag":"Ngữ pháp · Verbs of liking","q":"Do you fancy _______ out with us tonight?","opts":["eating","eat","to eat","ate"],"a":0,"exp":"fancy + V-ing: fancy eating out = muốn/thích đi ăn ngoài."},
+{"c":"gram","tag":"Ngữ pháp · Verbs of liking","q":"I detest _______ up early on cold mornings.","opts":["get","got","to getting","getting"],"a":3,"exp":"detest + V-ing: detest getting up = ghét phải dậy sớm."},
+{"c":"gram","tag":"Ngữ pháp · Verbs of liking","q":"She would love _______ you again this summer.","opts":["to meet","meet","meeting","met"],"a":0,"exp":"would love + to V: would love to meet = rất muốn gặp."},
+{"c":"gram","tag":"Ngữ pháp · So sánh hơn trạng từ","q":"Nam runs _______ than his younger brother.","opts":["more fast","fastly","faster","most fast"],"a":2,"exp":"fast là trạng từ ngắn, so sánh hơn thêm -er: faster than. Không có fastly/more fast."},
+{"c":"gram","tag":"Ngữ pháp · So sánh hơn trạng từ","q":"Please drive _______ than that on this busy road.","opts":["carefullier","more careful","careful","more carefully"],"a":3,"exp":"Trạng từ dài carefully so sánh hơn dùng more: more carefully than. careful là tính từ."},
+{"c":"gram","tag":"Ngữ pháp · So sánh hơn trạng từ","q":"Lan sings _______ than anyone else in our class.","opts":["well","better","good","best"],"a":1,"exp":"well là trạng từ bất quy tắc, so sánh hơn là better. best là so sánh nhất, không đi với than."},
+{"c":"gram","tag":"Ngữ pháp · Câu ghép","q":"She was very tired, _______ she finished all her homework.","opts":["and","so","but","or"],"a":2,"exp":"Hai ý trái ngược (mệt nhưng vẫn làm xong bài) dùng but."},
+{"c":"gram","tag":"Ngữ pháp · Câu ghép","q":"It rained heavily, _______ the football match was cancelled.","opts":["so","but","or","for"],"a":0,"exp":"Mưa lớn là nguyên nhân, hoãn trận đấu là kết quả: dùng so (vì vậy)."},
+{"c":"gram","tag":"Ngữ pháp · Câu ghép","q":"He studied very hard; _______, he failed the test.","opts":["therefore","otherwise","and","however"],"a":3,"exp":"Học chăm nhưng vẫn trượt là ý trái ngược: however (tuy nhiên). therefore chỉ kết quả cùng chiều."},
+{"c":"gram","tag":"Ngữ pháp · Câu ghép","q":"Hurry up; _______, you will miss the bus.","opts":["however","otherwise","therefore","but"],"a":1,"exp":"otherwise = nếu không thì: Nhanh lên, nếu không bạn sẽ lỡ xe buýt."},
+{"c":"gram","tag":"Ngữ pháp · Câu hỏi Wh-","q":"— _______ did you go yesterday?\n— To the market with my mum.","opts":["When","Why","Where","How often"],"a":2,"exp":"Câu trả lời chỉ nơi chốn (To the market) nên hỏi Where (ở đâu/đi đâu)."},
+{"c":"gram","tag":"Ngữ pháp · Câu hỏi Yes/No","q":"— _______ you visit your grandparents last week?\n— Yes, I did.","opts":["Do","Are","Will","Did"],"a":3,"exp":"last week là quá khứ đơn, câu trả lời Yes, I did nên câu hỏi dùng Did."},
+{"c":"gram","tag":"Ngữ pháp · Câu hỏi Wh-","q":"What _______ she doing in the garden now?","opts":["is","are","do","does"],"a":0,"exp":"now + doing là hiện tại tiếp diễn, chủ ngữ she dùng is: What is she doing...?"},
+{"c":"gram","tag":"Ngữ pháp · Mạo từ","q":"We waited for _______ hour at the station.","opts":["a","the","no article","an"],"a":3,"exp":"hour đọc là /aʊə/, bắt đầu bằng âm nguyên âm nên dùng an hour."},
+{"c":"gram","tag":"Ngữ pháp · Mạo từ","q":"_______ sun rises in the east.","opts":["A","An","The","No article"],"a":2,"exp":"Mặt trời là duy nhất nên dùng the sun."},
+{"c":"gram","tag":"Ngữ pháp · Mạo từ","q":"He plays _______ football with his friends every Sunday.","opts":["a","no article","the","an"],"a":1,"exp":"Tên môn thể thao play football không dùng mạo từ."},
+{"c":"gram","tag":"Ngữ pháp · Will & điều kiện loại 1","q":"If it rains tomorrow, we _______ at home.","opts":["will stay","stay","stayed","would stay"],"a":0,"exp":"Điều kiện loại 1: If + hiện tại đơn, mệnh đề chính dùng will + V: will stay."},
+{"c":"gram","tag":"Ngữ pháp · Will & điều kiện loại 1","q":"Unless you hurry, you _______ late for school.","opts":["are","will be","were","be"],"a":1,"exp":"Unless = If...not. Câu điều kiện loại 1: Unless you hurry, you will be late."},
+{"c":"gram","tag":"Ngữ pháp · Had better","q":"You had better _______ to bed early tonight.","opts":["going","to go","go","went"],"a":2,"exp":"had better + động từ nguyên mẫu không to: had better go (= should go)."},
+{"c":"comm","tag":"Giao tiếp","q":"— Would you like some tea?\n— _______","opts":["Yes, please.","Yes, I am.","No, I don't.","Yes, it is."],"a":0,"exp":"Lời mời Would you like...? đáp lại đồng ý: Yes, please."},
+{"c":"comm","tag":"Giao tiếp","q":"— How often do you exercise?\n— _______","opts":["Yesterday morning.","In the park near home.","With my younger sister.","Three times a week."],"a":3,"exp":"How often hỏi tần suất, trả lời Three times a week (ba lần một tuần)."},
+{"c":"comm","tag":"Giao tiếp","q":"— I'm sorry I'm late.\n— _______","opts":["You're welcome.","Never mind.","Good luck to you.","See you tomorrow."],"a":1,"exp":"Đáp lại lời xin lỗi nhẹ: Never mind = Không sao đâu."},
+{"c":"comm","tag":"Giao tiếp","q":"— What do you think of life in the countryside?\n— _______","opts":["I go there by bus.","I think it's peaceful.","It is in the north.","I visited it last year."],"a":1,"exp":"What do you think of...? hỏi ý kiến, trả lời I think it's peaceful."},
+{"c":"comm","tag":"Giao tiếp","q":"— Can you help me carry this box?\n— _______","opts":["Sure, of course.","Yes, I am.","No, I don't.","It is very heavy."],"a":0,"exp":"Nhờ giúp đỡ Can you help...? đồng ý đáp: Sure, of course."},
+{"c":"comm","tag":"Giao tiếp · Biển báo","q":"Notice: “LIBRARY — Please keep quiet.”\nWhat does the notice mean?","opts":["You can talk loudly here.","You can borrow books free.","You can read newspapers here.","You must not make noise here."],"a":3,"exp":"keep quiet = giữ yên lặng, tức là không được gây ồn trong thư viện."},
+{"c":"comm","tag":"Giao tiếp · Biển báo","q":"Sign: “KEEP OFF THE GRASS”\nWhat does the sign mean?","opts":["You can walk on the grass.","You must not walk on the grass.","You should cut the grass here.","You can plant flowers here."],"a":1,"exp":"keep off the grass = không được đi/dẫm lên cỏ."},
+{"c":"comm","tag":"Đọc hiểu","passage":true,"q":"What is the passage mainly about?","opts":["How to row a boat fast","Cooking sticky rice at home","A village boat race festival","Praying for rain in summer"],"a":2,"exp":"Đoạn văn kể về lễ hội đua thuyền ở làng của Mai: đua thuyền, lễ ở đình, ăn uống sau đua."},
+{"c":"comm","tag":"Đọc hiểu","passage":true,"q":"What do elders do before the race?","opts":["Offer flowers at the temple","Share grilled fish with families","Cheer from the river bank","Row the colourful boats"],"a":0,"exp":"Đoạn văn: Before the race, elders offer flowers at the village temple to pray for good weather."},
+{"c":"comm","tag":"Đọc hiểu","passage":true,"q":"Why does Mai love the festival?","opts":["Because her team always wins","Because she gets lucky money","Because tourists visit her village","Because it brings neighbours together"],"a":3,"exp":"Câu cuối: Mai loves the festival because it brings neighbours together and keeps an old tradition alive."}
+];
+var CATS=[["all","Cả bộ (50)"],["phon","Ngữ âm (8)"],["voc","Từ vựng (12)"],["gram","Ngữ pháp (20)"],["comm","Giao tiếp – Đọc hiểu (10)"]];
+var state={}, filter="all", wrongOnly=false;
+var chipsEl=document.getElementById("chips"), listEl=document.getElementById("list");
+CATS.forEach(function(c){
+  var b=document.createElement("button"); b.className="chip"+(c[0]==="all"?" on":""); b.textContent=c[1]; b.dataset.k=c[0];
+  b.onclick=function(){filter=c[0];wrongOnly=false;syncChips();render();};
+  chipsEl.appendChild(b);
+});
+function syncChips(){Array.prototype.forEach.call(chipsEl.children,function(b){b.classList.toggle("on",!wrongOnly&&b.dataset.k===filter);});}
+function visible(i){ if(wrongOnly) return state[i]==="wrong-pending"; return filter==="all"||DATA[i].c===filter; }
+function render(){
+  listEl.innerHTML="";
+  DATA.forEach(function(item,i){
+    if(!visible(i))return;
+    var card=document.createElement("section");card.className="card";
+    var tag=document.createElement("span");tag.className="tag";tag.textContent="Câu "+(i+1)+" · "+item.tag;card.appendChild(tag);
+    if(item.passage){var p=document.createElement("p");p.className="passage";p.textContent=PASSAGE;card.appendChild(p);}
+    var q=document.createElement("p");q.className="q";q.textContent=item.q;card.appendChild(q);
+    var opts=document.createElement("div");opts.className="opts";
+    item.opts.forEach(function(o,j){
+      var b=document.createElement("button");b.className="opt";
+      b.innerHTML="<span class='letter'>"+"ABCD"[j]+".</span>"+o;
+      if(state[i]!==undefined&&state[i]!=="wrong-pending"){
+        b.disabled=true;
+        if(j===item.a)b.classList.add("correct");
+        else if(state[i]===j)b.classList.add("wrong");
+      }
+      b.onclick=function(){state[i]=j;render();updateStats();};
+      opts.appendChild(b);
+    });
+    card.appendChild(opts);
+    if(state[i]!==undefined&&state[i]!=="wrong-pending"){
+      var e=document.createElement("div");
+      var ok=state[i]===item.a;
+      e.className="exp show "+(ok?"ok":"no");
+      e.textContent=(ok?"Đúng! ":"Chưa đúng. Đáp án đúng là "+"ABCD"[item.a]+". ")+item.exp;
+      card.appendChild(e);
+    }
+    listEl.appendChild(card);
+  });
+  if(!listEl.children.length)listEl.innerHTML="<div class='panel'>Không còn câu nào trong phần này.</div>";
+}
+function updateStats(){
+  var done=0,right=0,wrong=[];
+  DATA.forEach(function(item,i){
+    if(state[i]!==undefined&&state[i]!=="wrong-pending"){done++;if(state[i]===item.a)right++;else wrong.push(i+1);}
+  });
+  document.getElementById("prog").textContent="Đã làm: "+done+"/50";
+  document.getElementById("score").textContent="Đúng: "+right+(done?" ("+Math.round(right/done*100)+"%)":"");
+  document.getElementById("wrongCt").textContent="Sai: "+wrong.length;
+  document.getElementById("fill").style.width=(done/50*100)+"%";
+  document.getElementById("wrongList").textContent=wrong.length?("Các câu sai: "+wrong.map(function(n){return "Câu "+n;}).join(", ")+". Bấm nút dưới để làm lại riêng các câu này."):"Chưa có câu sai nào. Làm bài rồi quay lại đây để ôn lại các câu sai.";
+  document.getElementById("redoWrong").classList.toggle("hidden",!wrong.length);
+}
+document.getElementById("redoWrong").onclick=function(){
+  DATA.forEach(function(item,i){if(state[i]!==undefined&&state[i]!=="wrong-pending"&&state[i]!==item.a)state[i]="wrong-pending";});
+  wrongOnly=true;syncChips();render();updateStats();window.scrollTo(0,0);
+};
+document.getElementById("resetAll").onclick=function(){state={};filter="all";wrongOnly=false;syncChips();render();updateStats();window.scrollTo(0,0);};
+render();updateStats();
+</script>
+</body>
+</html>
